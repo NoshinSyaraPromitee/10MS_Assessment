@@ -1,0 +1,42 @@
+{
+  "app_title": "Notices",
+  "switch_language": "\u09ac\u09be\u0982\u09b2\u09be",
+  "filter": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes"
+  },
+  "mark_all_read": "Mark all read",
+  "new_label": "New",
+  "save_failed": "Couldn't mark as read",
+  "save_all_failed": "Couldn't mark all as read",
+  "refresh_failed": "Couldn't refresh. Showing the last notices.",
+  "retry": "Retry",
+  "retry_action": "RETRY",
+  "loading": "Loading notices",
+  "empty_title": "No notices yet",
+  "empty_body": "New notices from your school show up here",
+  "caught_up_title": "You're all caught up",
+  "caught_up_body": "No unread notices right now.",
+  "error_title": "Couldn't load notices",
+  "error_body": "Check your connection and try again.",
+  "attachment": "Attachment",
+  "link_copied": "Link copied",
+  "category": {
+    "classes": "Classes",
+    "exams": "Exams",
+    "general": "General",
+    "events": "Events",
+    "fees": "Fees"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{} min ago",
+    "hours_ago": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "debug_fail_load": "Fail next load",
+  "debug_fail_save": "Fail next save",
+  "debug_armed": "The next call will fail once."
+}
