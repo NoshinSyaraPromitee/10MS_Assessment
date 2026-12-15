@@ -101,12 +101,16 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                 notices,
               ),
               AsyncValue(hasValue: true) => StatusView(
-                icon: Icons.campaign_outlined,
+                icon: const Emoji('\u{1F4E2}', size: 34),
                 title: context.tr('empty_title'),
                 body: context.tr('empty_body'),
               ),
               AsyncValue(hasError: true) => StatusView(
-                icon: Icons.warning_amber_rounded,
+                icon: Icon(
+                  Icons.warning_amber_rounded,
+                  size: 32,
+                  color: context.scheme.onSurfaceVariant,
+                ),
                 danger: true,
                 title: context.tr('error_title'),
                 body: context.tr('error_body'),
@@ -154,7 +158,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
         Expanded(
           child: visible.isEmpty
               ? StatusView(
-                  icon: Icons.task_alt_rounded,
+                  icon: const Emoji('\u{2705}', size: 34),
                   title: context.tr('caught_up_title'),
                   body: context.tr('caught_up_body'),
                 )

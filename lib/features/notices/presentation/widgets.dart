@@ -25,12 +25,13 @@ class NoticeCard extends StatelessWidget {
     final scheme = context.scheme;
     final lang = context.locale.languageCode;
     final unread = !notice.isRead;
-    final icon = switch (notice.category) {
-      'exams' => Icons.campaign_outlined,
-      'classes' => Icons.videocam_rounded,
-      'events' => Icons.event_outlined,
-      'fees' => Icons.receipt_long_outlined,
-      _ => Icons.description_outlined,
+    // Same emoji as the wireframe: loudspeaker, movie camera, page.
+    final emoji = switch (notice.category) {
+      'exams' => '\u{1F4E2}',
+      'classes' => '\u{1F3A5}',
+      'events' => '\u{1F4C5}',
+      'fees' => '\u{1F9FE}',
+      _ => '\u{1F4C4}',
     };
 
     return Semantics(
@@ -64,11 +65,8 @@ class NoticeCard extends StatelessWidget {
                           color: scheme.primaryContainer,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Icon(
-                          icon,
-                          size: 20,
-                          color: scheme.onSurfaceVariant,
-                        ),
+                        alignment: Alignment.center,
+                        child: Emoji(emoji, size: 22),
                       ),
                       Expanded(
                         child: Column(
@@ -216,6 +214,19 @@ class FilterPill extends StatelessWidget {
   }
 }
 
+/// An emoji drawn at a fixed size, used for the wireframe's icons.
+class Emoji extends StatelessWidget {
+  const Emoji(this.char, {super.key, this.size = 22});
+
+  final String char;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Text(char, style: TextStyle(fontSize: size, height: 1)),
+  );
+}
+
 /// Empty, caught-up and error views. Scrollable so pull to refresh still works.
 class StatusView extends StatelessWidget {
   const StatusView({
@@ -227,7 +238,7 @@ class StatusView extends StatelessWidget {
     this.onRetry,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String body;
   final bool danger;
@@ -253,7 +264,7 @@ class StatusView extends StatelessWidget {
                     backgroundColor: danger
                         ? scheme.error.withValues(alpha: 0.14)
                         : scheme.primaryContainer,
-                    child: Icon(icon, size: 32, color: scheme.onSurfaceVariant),
+                    child: icon,
                   ),
                   SizedBox(height: t.lg),
                   Text(
