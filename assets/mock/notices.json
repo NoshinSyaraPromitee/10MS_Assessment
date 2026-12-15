@@ -1,0 +1,126 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "\u0995\u09cd\u09b2\u09be\u09b8\u09c7\u09b0 \u09b8\u09ae\u09af\u09bc \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "\u0986\u0997\u09be\u09ae\u09c0\u0995\u09be\u09b2\u09c7\u09b0 \u0997\u09a3\u09bf\u09a4 \u0995\u09cd\u09b2\u09be\u09b8 \u09ac\u09bf\u0995\u09be\u09b2 \u09ea\u099f\u09be\u09b0 \u09ac\u09a6\u09b2\u09c7 \u09eb\u099f\u09be\u09af\u09bc \u09b9\u09ac\u09c7\u0964",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "\u099b\u09c1\u099f\u09bf\u09b0 \u09ac\u09bf\u099c\u09cd\u099e\u09aa\u09cd\u09a4\u09bf",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "\u099c\u09be\u09a4\u09c0\u09af\u09bc \u099b\u09c1\u099f\u09bf\u09b0 \u0995\u09be\u09b0\u09a3\u09c7 \u09b8\u09cb\u09ae\u09ac\u09be\u09b0 \u0995\u09cd\u09b2\u09be\u09b8 \u09ac\u09a8\u09cd\u09a7 \u09a5\u09be\u0995\u09ac\u09c7\u0964",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "\u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u0985\u09a8\u09c1\u09b8\u09cd\u09ae\u09be\u09b0\u0995",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "\u09ae\u09a1\u09c7\u09b2 \u099f\u09c7\u09b8\u09cd\u099f \u09e8 \u0986\u0997\u09be\u09ae\u09c0\u0995\u09be\u09b2 \u09b8\u0995\u09be\u09b2 \u09e7\u09e6\u099f\u09be\u09af\u09bc \u09b6\u09c1\u09b0\u09c1 \u09b9\u09ac\u09c7\u0964 \u09e7\u09e6 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u0997\u09c7 \u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4 \u09a5\u09be\u0995\u09c1\u09a8\u0964",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "\u0985\u09cd\u09af\u09be\u09aa\u09c7\u09b0 \u09a8\u09a4\u09c1\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u098f\u09b8\u09c7\u099b\u09c7",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "\u09b8\u09b0\u09cd\u09ac\u09b6\u09c7\u09b7 \u09ab\u09bf\u0995\u09cd\u09b8 \u0993 \u09ab\u09bf\u099a\u09be\u09b0 \u09aa\u09c7\u09a4\u09c7 \u0985\u09cd\u09af\u09be\u09aa \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09b0\u09c1\u09a8\u0964",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "\u09b2\u09be\u0987\u09ad \u0995\u09cd\u09b2\u09be\u09b8\u09c7\u09b0 \u09b0\u09c7\u0995\u09b0\u09cd\u09a1\u09bf\u0982 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u099a\u09cd\u099b\u09c7",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "\u0997\u09a4\u0995\u09be\u09b2\u09c7\u09b0 \u0987\u0982\u09b0\u09c7\u099c\u09bf \u0995\u09cd\u09b2\u09be\u09b8\u09c7\u09b0 \u09b0\u09c7\u0995\u09b0\u09cd\u09a1\u09bf\u0982 \u098f\u0996\u09a8 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u099a\u09cd\u099b\u09c7\u0964",
+      "published_at": "19:00:00",
+      "is_read": true,
+      "link": "https://example.com/recordings/english-class"
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "\u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u09b0\u09c1\u099f\u09bf\u09a8 \u09aa\u09cd\u09b0\u0995\u09be\u09b6\u09bf\u09a4",
+      "body_en": "The final exam routine is out. Check your subjects and dates in the attached file.",
+      "body_bn": "\u099a\u09c2\u09a1\u09bc\u09be\u09a8\u09cd\u09a4 \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u09b0\u09c1\u099f\u09bf\u09a8 \u09aa\u09cd\u09b0\u0995\u09be\u09b6\u09bf\u09a4 \u09b9\u09af\u09bc\u09c7\u099b\u09c7\u0964 \u09b8\u0982\u09af\u09c1\u0995\u09cd\u09a4 \u09ab\u09be\u0987\u09b2\u09c7 \u09a4\u09cb\u09ae\u09be\u09b0 \u09ac\u09bf\u09b7\u09af\u09bc \u0993 \u09a4\u09be\u09b0\u09bf\u0996 \u09a6\u09c7\u0996\u09c7 \u09a8\u09be\u0993\u0964",
+      "published_at": "08:15:00",
+      "is_read": false,
+      "link": "https://example.com/files/final-exam-routine.pdf"
+    },
+    {
+      "id": "n_007",
+      "category": "fees",
+      "title_en": "Fee payment deadline",
+      "title_bn": "\u09ab\u09bf \u09aa\u09b0\u09bf\u09b6\u09cb\u09a7\u09c7\u09b0 \u09b6\u09c7\u09b7 \u09b8\u09ae\u09af\u09bc",
+      "body_en": "Pay this month's tuition fee by Thursday to avoid a late fine.",
+      "body_bn": "\u09ac\u09bf\u09b2\u09ae\u09cd\u09ac \u099c\u09b0\u09bf\u09ae\u09be\u09a8\u09be \u098f\u09a1\u09bc\u09be\u09a4\u09c7 \u09ac\u09c3\u09b9\u09b8\u09cd\u09aa\u09a4\u09bf\u09ac\u09be\u09b0\u09c7\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u098f\u0987 \u09ae\u09be\u09b8\u09c7\u09b0 \u09ac\u09c7\u09a4\u09a8 \u09aa\u09b0\u09bf\u09b6\u09cb\u09a7 \u0995\u09b0\u09c1\u09a8\u0964",
+      "published_at": "10:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "events",
+      "title_en": "Science fair registration",
+      "title_bn": "\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8 \u09ae\u09c7\u09b2\u09be\u09b0 \u09a8\u09bf\u09ac\u09a8\u09cd\u09a7\u09a8",
+      "body_en": "Registration for the science fair is open until Sunday. Teams of up to three can join.",
+      "body_bn": "\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8 \u09ae\u09c7\u09b2\u09be\u09b0 \u09a8\u09bf\u09ac\u09a8\u09cd\u09a7\u09a8 \u09b0\u09ac\u09bf\u09ac\u09be\u09b0 \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u099a\u09b2\u09ac\u09c7\u0964 \u09b8\u09b0\u09cd\u09ac\u09cb\u099a\u09cd\u099a \u09a4\u09bf\u09a8\u099c\u09a8\u09c7\u09b0 \u09a6\u09b2 \u0985\u0982\u09b6 \u09a8\u09bf\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac\u09c7\u0964",
+      "published_at": "12:00:00",
+      "is_read": false
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "New Physics batch",
+      "title_bn": "\u09aa\u09a6\u09be\u09b0\u09cd\u09a5\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8\u09c7\u09b0 \u09a8\u09a4\u09c1\u09a8 \u09ac\u09cd\u09af\u09be\u099a",
+      "body_en": "A new Physics batch starts next week on Saturdays and Tuesdays at 6 PM.",
+      "body_bn": "\u0986\u0997\u09be\u09ae\u09c0 \u09b8\u09aa\u09cd\u09a4\u09be\u09b9 \u09a5\u09c7\u0995\u09c7 \u09b6\u09a8\u09bf\u09ac\u09be\u09b0 \u0993 \u09ae\u0999\u09cd\u0997\u09b2\u09ac\u09be\u09b0 \u09b8\u09a8\u09cd\u09a7\u09cd\u09af\u09be \u09ec\u099f\u09be\u09af\u09bc \u09aa\u09a6\u09be\u09b0\u09cd\u09a5\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8\u09c7\u09b0 \u09a8\u09a4\u09c1\u09a8 \u09ac\u09cd\u09af\u09be\u099a \u09b6\u09c1\u09b0\u09c1 \u09b9\u09ac\u09c7\u0964",
+      "published_at": "13:20:00",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Results published",
+      "title_bn": "\u09ab\u09b2\u09be\u09ab\u09b2 \u09aa\u09cd\u09b0\u0995\u09be\u09b6\u09bf\u09a4",
+      "body_en": "Model Test 1 results are now available in your profile.",
+      "body_bn": "\u09ae\u09a1\u09c7\u09b2 \u099f\u09c7\u09b8\u09cd\u099f \u09e7-\u098f\u09b0 \u09ab\u09b2\u09be\u09ab\u09b2 \u098f\u0996\u09a8 \u09a4\u09cb\u09ae\u09be\u09b0 \u09aa\u09cd\u09b0\u09cb\u09ab\u09be\u0987\u09b2\u09c7 \u09aa\u09be\u0993\u09af\u09bc\u09be \u09af\u09be\u099a\u09cd\u099b\u09c7\u0964",
+      "published_at": "14:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "events",
+      "title_en": "Parent-teacher meeting",
+      "title_bn": "\u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995-\u09b6\u09bf\u0995\u09cd\u09b7\u0995 \u09b8\u09ad\u09be",
+      "body_en": "The parent-teacher meeting is on Friday at 3 PM in the main hall.",
+      "body_bn": "\u09b6\u09c1\u0995\u09cd\u09b0\u09ac\u09be\u09b0 \u09ac\u09bf\u0995\u09be\u09b2 \u09e9\u099f\u09be\u09af\u09bc \u09aa\u09cd\u09b0\u09a7\u09be\u09a8 \u09b9\u09b2\u09c7 \u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995-\u09b6\u09bf\u0995\u09cd\u09b7\u0995 \u09b8\u09ad\u09be \u0985\u09a8\u09c1\u09b7\u09cd\u09a0\u09bf\u09a4 \u09b9\u09ac\u09c7\u0964",
+      "published_at": "15:10:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "\u09b2\u09be\u0987\u09ac\u09cd\u09b0\u09c7\u09b0\u09bf\u09b0 \u09b8\u09ae\u09af\u09bc \u09ac\u09be\u09a1\u09bc\u09be\u09a8\u09cb \u09b9\u09af\u09bc\u09c7\u099b\u09c7",
+      "body_en": "The library now stays open until 8 PM on weekdays during exam season.",
+      "body_bn": "\u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u09ae\u09cc\u09b8\u09c1\u09ae\u09c7 \u0995\u09b0\u09cd\u09ae\u09a6\u09bf\u09ac\u09b8\u09c7 \u09b2\u09be\u0987\u09ac\u09cd\u09b0\u09c7\u09b0\u09bf \u098f\u0996\u09a8 \u09b0\u09be\u09a4 \u09ee\u099f\u09be \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u0996\u09cb\u09b2\u09be \u09a5\u09be\u0995\u09ac\u09c7\u0964",
+      "published_at": "18:05:00",
+      "is_read": false
+    }
+  ]
+}
