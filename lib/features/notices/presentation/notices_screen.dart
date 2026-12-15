@@ -29,18 +29,33 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     final opening = _expanded.add(n.id);
     if (!opening) _expanded.remove(n.id);
     setState(() {});
-    if (opening && !n.isRead) await _markRead(n.id);
+    if (opening && !n.isRead) await _setRead(n.id, true);
   }
 
-  Future<void> _markRead(String id) async {
-    if (await _ctrl.markRead(id) || !mounted) return;
-    setState(() => _expanded.remove(id)); // roll back: closed and unread
-    _snack('save_failed', retry: () => _markRead(id));
+  /// Saves the read flag. On failure the notice rolls back and Retry is offered.
+  Future<void> _setRead(String id, bool read) async {
+    if (await _ctrl.setRead(id, read) || !mounted) return;
+    if (read) setState(() => _expanded.remove(id)); // closed and unread again
+    _snack(
+      read ? 'save_failed' : 'save_unread_failed',
+      onAction: () => _setRead(id, read),
+    );
+  }
+
+  /// Swipe either way flips read/unread, with Undo in the snackbar.
+  void _swipe(Notice n) {
+    final read = !n.isRead;
+    _snack(
+      read ? 'marked_read' : 'marked_unread',
+      action: 'undo',
+      onAction: () => _setRead(n.id, !read),
+    );
+    _setRead(n.id, read);
   }
 
   Future<void> _markAllRead() async {
     if (!await _ctrl.markAllRead() && mounted) {
-      _snack('save_all_failed', retry: _markAllRead);
+      _snack('save_all_failed', onAction: _markAllRead);
     }
   }
 
@@ -52,18 +67,19 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     }
   }
 
-  void _snack(String key, {VoidCallback? retry}) {
+  void _snack(
+    String key, {
+    String action = 'retry_action',
+    VoidCallback? onAction,
+  }) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           content: Text(context.tr(key)),
-          action: retry == null
+          action: onAction == null
               ? null
-              : SnackBarAction(
-                  label: context.tr('retry_action'),
-                  onPressed: retry,
-                ),
+              : SnackBarAction(label: context.tr(action), onPressed: onAction),
         ),
       );
   }
@@ -126,6 +142,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
 
   Widget _list(List<Notice> all) {
     final t = context.tokens;
+    final unreadCount = all.where((n) => !n.isRead).length;
     final visible = [
       for (final n in all)
         if (switch (_filter) {
@@ -150,6 +167,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                 FilterPill(
                   label: context.tr('filter.$f'),
                   selected: _filter == f,
+                  count: f == 'unread' ? unreadCount : null,
                   onTap: () => setState(() => _filter = f),
                 ),
             ],
@@ -158,24 +176,74 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
         Expanded(
           child: visible.isEmpty
               ? StatusView(
-                  icon: const Emoji('\u{2705}', size: 34),
-                  title: context.tr('caught_up_title'),
-                  body: context.tr('caught_up_body'),
+                  icon: const Emoji('\u{1F4E2}', size: 34),
+                  title: context.tr(
+                    _filter == 'unread' ? 'caught_up_title' : 'empty_title',
+                  ),
+                  body: context.tr(
+                    _filter == 'unread' ? 'caught_up_body' : 'empty_body',
+                  ),
                 )
               : ListView.separated(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: EdgeInsets.fromLTRB(t.lg, 0, t.lg, 48),
                   itemCount: visible.length,
                   separatorBuilder: (_, _) => SizedBox(height: t.sm),
-                  itemBuilder: (_, i) => NoticeCard(
-                    key: ValueKey(visible[i].id),
-                    notice: visible[i],
-                    expanded: _expanded.contains(visible[i].id),
-                    onTap: () => _open(visible[i]),
-                  ),
+                  itemBuilder: (_, i) {
+                    final n = visible[i];
+                    return Dismissible(
+                      key: ValueKey(n.id),
+                      // The card stays in the list; the swipe only flips its flag.
+                      confirmDismiss: (_) async {
+                        _swipe(n);
+                        return false;
+                      },
+                      background: _swipeBackground(n, Alignment.centerLeft),
+                      secondaryBackground: _swipeBackground(
+                        n,
+                        Alignment.centerRight,
+                      ),
+                      child: NoticeCard(
+                        notice: n,
+                        expanded: _expanded.contains(n.id),
+                        onTap: () => _open(n),
+                      ),
+                    );
+                  },
                 ),
         ),
       ],
+    );
+  }
+
+  Widget _swipeBackground(Notice n, Alignment side) {
+    final t = context.tokens;
+    return Container(
+      alignment: side,
+      padding: EdgeInsets.symmetric(horizontal: t.lg),
+      decoration: BoxDecoration(
+        color: context.scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(t.radius),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: t.sm,
+        children: [
+          Icon(
+            n.isRead
+                ? Icons.mark_email_unread_outlined
+                : Icons.mark_email_read_outlined,
+            color: context.scheme.primary,
+          ),
+          Text(
+            context.tr(n.isRead ? 'swipe_unread' : 'swipe_read'),
+            style: context.text.labelLarge?.copyWith(
+              color: context.scheme.primary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -201,6 +269,22 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                 context.setLocale(
                   Locale(context.locale.languageCode == 'bn' ? 'en' : 'bn'),
                 );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.dark_mode_outlined),
+              title: Text(
+                context.tr(
+                  themeMode.value == ThemeMode.dark
+                      ? 'light_mode'
+                      : 'dark_mode',
+                ),
+              ),
+              onTap: () {
+                Navigator.pop(context);
+                themeMode.value = themeMode.value == ThemeMode.dark
+                    ? ThemeMode.light
+                    : ThemeMode.dark;
               },
             ),
             if (kDebugMode) ...[

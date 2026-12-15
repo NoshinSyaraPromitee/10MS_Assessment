@@ -1,6 +1,8 @@
 {
   "app_title": "Notices",
-  "switch_language": "\u09ac\u09be\u0982\u09b2\u09be",
+  "dark_mode": "Dark mode",
+  "light_mode": "Light mode",
+  "switch_language": "বাংলা",
   "filter": {
     "all": "All",
     "unread": "Unread",
@@ -13,6 +15,12 @@
   "save_all_failed": "Couldn't mark all as read",
   "refresh_failed": "Couldn't refresh. Showing the last notices.",
   "retry": "Retry",
+  "save_unread_failed": "Couldn't mark as unread",
+  "marked_read": "Marked as read",
+  "marked_unread": "Marked as unread",
+  "undo": "UNDO",
+  "swipe_read": "Read",
+  "swipe_unread": "Unread",
   "retry_action": "RETRY",
   "loading": "Loading notices",
   "empty_title": "No notices yet",

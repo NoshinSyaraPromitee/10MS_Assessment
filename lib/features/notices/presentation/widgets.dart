@@ -173,11 +173,15 @@ class FilterPill extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.count,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
+
+  /// Unread count badge, shown when above zero.
+  final int? count;
 
   @override
   Widget build(BuildContext context) {
@@ -200,12 +204,35 @@ class FilterPill extends StatelessWidget {
               horizontal: context.tokens.md,
               vertical: 3,
             ),
-            child: Text(
-              label,
-              style: context.text.labelMedium?.copyWith(
-                fontSize: 13,
-                color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
-              ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 6,
+              children: [
+                Text(
+                  label,
+                  style: context.text.labelMedium?.copyWith(
+                    fontSize: 13,
+                    color: selected
+                        ? scheme.onPrimary
+                        : scheme.onSurfaceVariant,
+                  ),
+                ),
+                if (count case final c? when c > 0)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    decoration: BoxDecoration(
+                      color: selected ? scheme.onPrimary : scheme.primary,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      '$c',
+                      style: context.text.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: selected ? scheme.primary : scheme.onPrimary,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ),

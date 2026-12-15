@@ -46,7 +46,7 @@ class MockApi implements HttpClientAdapter {
           for (final n in db)
             if (!unread || n['is_read'] != true) n,
         ],
-        // Empty state: comment out the line above and uncomment the next one.
+        // Empty state: comment out the 4 'notices' lines above and uncomment the next one.
         // 'notices': [],
       });
     }
@@ -57,11 +57,12 @@ class MockApi implements HttpClientAdapter {
       }
       return _json({'updated': unread.length});
     }
-    final id = RegExp(r'^/notices/([^/]+)/read$').firstMatch(path)?.group(1);
-    final notice = db.where((n) => n['id'] == id).firstOrNull;
+    // POST /notices/{id}/read, plus /unread for swipe and undo.
+    final m = RegExp(r'^/notices/([^/]+)/(read|unread)$').firstMatch(path);
+    final notice = db.where((n) => n['id'] == m?.group(1)).firstOrNull;
     if (!isGet && notice != null) {
-      notice['is_read'] = true;
-      return _json({'id': id, 'is_read': true});
+      notice['is_read'] = m!.group(2) == 'read';
+      return _json({'id': notice['id'], 'is_read': notice['is_read']});
     }
     return _json({'message': 'Not found'}, 404);
   }

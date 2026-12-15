@@ -17,7 +17,7 @@ class NoticesRepositoryImpl implements NoticesRepository {
     final res = await _dio.get<Map<String, dynamic>>('/notices');
     final read = await _readIds();
     final notices = [
-      for (final json in res.data!['notices'] as List)
+      for (final json in (res.data!)['notices'] as List)
         Notice.fromJson(json as Map<String, dynamic>),
     ];
     _ids = {for (final n in notices) n.id};
@@ -32,6 +32,14 @@ class NoticesRepositoryImpl implements NoticesRepository {
   Future<void> markRead(String id) async {
     await _dio.post<void>('/notices/$id/read');
     await _save({id});
+  }
+
+  @override
+  Future<void> markUnread(String id) async {
+    await _dio.post<void>('/notices/$id/unread');
+    final ids = await _readIds()
+      ..remove(id);
+    await _prefs.setStringList(_key, ids.toList());
   }
 
   @override

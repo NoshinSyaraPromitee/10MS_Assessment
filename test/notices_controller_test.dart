@@ -25,6 +25,9 @@ class _FakeRepo implements NoticesRepository {
   Future<void> markRead(String id) => _save();
 
   @override
+  Future<void> markUnread(String id) => _save();
+
+  @override
   Future<void> markAllRead() => _save();
 
   Future<void> _save() async {
@@ -75,5 +78,20 @@ void main() {
     expect(await ctrl().markAllRead(), isFalse);
     expect(isRead('a'), isFalse);
     expect(isRead('b'), isFalse);
+  });
+
+  test('swipe to unread and undo back to read', () async {
+    await ctrl().markRead('a');
+    expect(await ctrl().setRead('a', false), isTrue);
+    expect(isRead('a'), isFalse);
+    expect(await ctrl().setRead('a', true), isTrue);
+    expect(isRead('a'), isTrue);
+  });
+
+  test('a failed mark unread rolls back to read', () async {
+    await ctrl().markRead('a');
+    repo.failSave = true;
+    expect(await ctrl().setRead('a', false), isFalse);
+    expect(isRead('a'), isTrue);
   });
 }

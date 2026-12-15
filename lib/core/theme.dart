@@ -18,6 +18,9 @@ class Tokens extends ThemeExtension<Tokens> {
       t < 0.5 || other == null ? this : other;
 }
 
+/// Light by default, like the wireframe. The settings sheet switches it.
+final themeMode = ValueNotifier(ThemeMode.light);
+
 extension ThemeX on BuildContext {
   Tokens get tokens => Theme.of(this).extension<Tokens>()!;
   ColorScheme get scheme => Theme.of(this).colorScheme;
