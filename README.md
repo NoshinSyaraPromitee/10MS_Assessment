@@ -60,3 +60,43 @@ assets/translations/            en.json and bn.json
 ## AI usage
 
 I used Claude (Anthropic) as a coding assistant. Every prompt is in [AI_PROMPTS.md](AI_PROMPTS.md), in order.
+
+## Demo
+
+[Watch the demo video](demo/Demo_video.mp4)
+
+<table>
+<tr>
+<td align="center"><img src="demo/Screenshots/Loading_state_5%20second.jpeg" width="230"><br>Loading (5 s skeletons)</td>
+<td align="center"><img src="demo/Screenshots/English_initial%20state.jpeg" width="230"><br>Notices list</td>
+<td align="center"><img src="demo/Screenshots/Unread%20and%20read%20notices.jpeg" width="230"><br>Unread vs read</td>
+</tr>
+<tr>
+<td align="center"><img src="demo/Screenshots/Notice_tab_bar.jpeg" width="230"><br>Filter pills</td>
+<td align="center"><img src="demo/Screenshots/exams_filter.jpeg" width="230"><br>Exams filter</td>
+<td align="center"><img src="demo/Screenshots/classes_expandable.jpeg" width="230"><br>Classes filter</td>
+</tr>
+<tr>
+<td align="center"><img src="demo/Screenshots/expendable_notice.jpeg" width="230"><br>Opened in place</td>
+<td align="center"><img src="demo/Screenshots/expansion%20and%20copy%20link.jpeg" width="230"><br>Attachment link copied</td>
+<td align="center"><img src="demo/Screenshots/read_swap.jpeg" width="230"><br>Swipe to mark read</td>
+</tr>
+<tr>
+<td align="center"><img src="demo/Screenshots/swap.jpeg" width="230"><br>Swipe with undo</td>
+<td align="center"><img src="demo/Screenshots/All%20read%20button.jpeg" width="230"><br>Mark all read</td>
+<td align="center"><img src="demo/Screenshots/Save_fail_once.jpeg" width="230"><br>Save failed, rollback and Retry</td>
+</tr>
+<tr>
+<td align="center"><img src="demo/Screenshots/load_call_fail_once.jpeg" width="230"><br>Fail next load</td>
+<td align="center"><img src="demo/Screenshots/result_of_failed_next_load.jpeg" width="230"><br>After a failed load</td>
+<td align="center"><img src="demo/Screenshots/Internet_issue_error_state.jpeg" width="230"><br>Error state with Retry</td>
+</tr>
+<tr>
+<td align="center"><img src="demo/Screenshots/Blank%20notice_mock%20api_server.jpeg" width="230"><br>Empty state</td>
+<td align="center"><img src="demo/Screenshots/mock_backend_no%20notice.jpeg" width="230"><br>Empty state (mock API)</td>
+<td align="center"><img src="demo/Screenshots/Bangla_localization.jpeg" width="230"><br>Bangla</td>
+</tr>
+<tr>
+<td align="center"><img src="demo/Screenshots/Dark%20theme.jpeg" width="230"><br>Dark mode</td>
+</tr>
+</table>
