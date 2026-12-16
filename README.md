@@ -55,25 +55,7 @@ assets/translations/            en.json and bn.json
 - **Light by default.** The wireframe is light, so the app opens light. Dark mode is one tap away in the long-press menu.
 - **Delays.** The brief asks for a 5-second load in one place and about half a second in another. Loads wait 5 seconds so the skeletons can be checked. Saves wait 0.6 seconds.
 - **Offline check.** On phones the mock does a quick DNS lookup, so turning off the internet shows the error state. Browsers can't do that lookup, so there the debug switch stands in.
-- **Generated files are committed** (`*.g.dart`, `*.freezed.dart`), so the project runs without a code-generation step.
-
-## What I cut
-
-- Only the controller has tests. There are no widget or golden tests yet.
-- The mock data has only a time of day, so "2 h ago" and "Yesterday" are worked out from it. A time later than now counts as yesterday.
-- The Unread pill filters on the device. The mock still answers `GET /notices?filter=unread`.
-- Events and Fees have no pills, because the wireframe shows only Exams and Classes.
-- The attachment chip copies the link instead of opening it.
-- The theme choice isn't saved between launches. The language is.
-
-## With more time
-
-- Widget and golden tests for every state, plus an integration test for the rollback.
-- Open attachments in the browser with `url_launcher`.
-- Save the theme choice, and follow the device theme as an option.
-- Full dates from the server, with Bangla digits in Bangla mode.
-- A screen reader pass on Android and iOS.
-- Paging and a real backend behind the same repository.
+- **Generated files are committed** (`*.g.dart`, `*.freezed.dart`), so the project runs without a code-generation step
 
 ## AI usage
 
